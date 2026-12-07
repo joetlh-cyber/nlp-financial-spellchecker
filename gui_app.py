@@ -3,7 +3,7 @@ from tkinter import messagebox
 from spell_engine import FinancialSpellChecker
 
 MAX_CHARS = 500
-CORPUS_FILE = "reuters_200k.txt"
+CORPUS_FILE = "data/reuters_200k.txt"
 
 
 class SpellCheckerGUI:

@@ -245,8 +245,8 @@ class SpellCheckerGUI:
 
     def load_sample_text(self):
         sample = (
-            "The company reported a huge prophet in the first quarter as exporst "
-            "and financal demand surged across Asian markets."
+            "The company reported a not profit and higher earnings per shape "
+            "as exporst and financal demand surged."
         )
         self.text_editor.delete("1.0", tk.END)
         self.text_editor.insert("1.0", sample)

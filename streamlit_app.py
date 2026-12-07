@@ -15,10 +15,42 @@ def load_engine():
 
 engine = load_engine()
 
+SAMPLE_TEXT = (
+    "Analysts warned of a bare market as exporst and financal "
+    "demand slowed across Asian economies."
+)
+
+if "editor_text" not in st.session_state:
+    st.session_state.editor_text = SAMPLE_TEXT
+if "checked_text" not in st.session_state:
+    st.session_state.checked_text = SAMPLE_TEXT
+
+
+def reset_sample_text():
+    st.session_state.editor_text = SAMPLE_TEXT
+    st.session_state.checked_text = SAMPLE_TEXT
+
+
+def clear_text():
+    st.session_state.editor_text = ""
+    st.session_state.checked_text = ""
+
+
+def trigger_spell_check():
+    st.session_state.checked_text = st.session_state.editor_text
+
+
+def apply_fix(start_idx: int, end_idx: int, replacement: str):
+    current = st.session_state.checked_text
+    updated = current[:start_idx] + replacement + current[end_idx:]
+    st.session_state.editor_text = updated
+    st.session_state.checked_text = updated
+
+
 with st.sidebar:
     st.header("Sorted Corpus Dictionary")
     st.caption(f"Total Words: {engine.total_words:,} | Unique Vocab: {len(engine.vocab):,}")
-    search_query = st.text_input("Search word:", placeholder="Type prefix (e.g., prof)...")
+    search_query = st.text_input("Search word:", placeholder="Type prefix (e.g., bear)...")
 
     if search_query.strip():
         filtered_words = [
@@ -31,7 +63,7 @@ with st.sidebar:
     st.dataframe(
         {"Vocabulary (A-Z)": filtered_words},
         height=420,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -40,20 +72,13 @@ st.markdown(
     "Probabilistic **Bigram** & **Damerau-Levenshtein** Spellchecker trained on Reuters-21578."
 )
 
-if "editor_text" not in st.session_state:
-    st.session_state.editor_text = (
-        "The company reported a huge prophet in the first quarter as exporst "
-        "and financal demand surged across Asian markets."
-    )
-
-col_btn1, col_btn2 = st.columns([1, 4])
+col_btn1, col_btn2, col_btn3, _ = st.columns([1.2, 1.5, 1.0, 2.3])
 with col_btn1:
-    if st.button("Load Sample Error Text"):
-        st.session_state.editor_text = (
-            "The company reported a huge prophet in the first quarter as exporst "
-            "and financal demand surged across Asian markets."
-        )
-        st.rerun()
+    st.button("Check Spelling", type="primary", on_click=trigger_spell_check)
+with col_btn2:
+    st.button("Load Sample Error Text", on_click=reset_sample_text)
+with col_btn3:
+    st.button("Clear Text", on_click=clear_text)
 
 text_input = st.text_area(
     f"Text Editor (Max {MAX_CHARS} characters):",
@@ -63,16 +88,20 @@ text_input = st.text_area(
 )
 st.caption(f"Characters: {len(text_input)} / {MAX_CHARS}")
 
-errors = engine.check_text(text_input)
+# Run check on the text submitted via "Check Spelling"
+target_text = st.session_state.checked_text
+errors = engine.check_text(target_text)
 
 st.subheader("Highlighted Analysis")
-if not errors:
+if not target_text.strip():
+    st.info("Enter text above and click 'Check Spelling' to analyze.")
+elif not errors:
     st.success("No spelling or contextual errors detected!")
 else:
     highlighted_html = ""
     last_idx = 0
     for err in errors:
-        highlighted_html += html.escape(text_input[last_idx : err["start"]])
+        highlighted_html += html.escape(target_text[last_idx : err["start"]])
         word_escaped = html.escape(err["word"])
         if err["type"] == "Non-word Error":
             style = (
@@ -90,7 +119,7 @@ else:
             f'<span style="{style}" title="{err["type"]}">{word_escaped}</span>'
         )
         last_idx = err["end"]
-    highlighted_html += html.escape(text_input[last_idx:])
+    highlighted_html += html.escape(target_text[last_idx:])
 
     st.markdown(
         f'<div style="padding:15px; border:1px solid #CBD5E1; border-radius:8px; '
@@ -111,13 +140,9 @@ else:
                     display_word = (
                         cand.capitalize() if err["word"][0].isupper() else cand
                     )
-                    if cols[idx].button(
-                        f"{display_word} (Dist: {dist})", key=f"fix_{i}_{idx}"
-                    ):
-                        updated = (
-                            text_input[: err["start"]]
-                            + display_word
-                            + text_input[err["end"] :]
-                        )
-                        st.session_state.editor_text = updated
-                        st.rerun()
+                    cols[idx].button(
+                        f"{display_word} (Dist: {dist})",
+                        key=f"fix_{i}_{idx}",
+                        on_click=apply_fix,
+                        args=(err["start"], err["end"], display_word),
+                    )

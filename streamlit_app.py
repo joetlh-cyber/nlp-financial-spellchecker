@@ -16,8 +16,8 @@ def load_engine():
 engine = load_engine()
 
 SAMPLE_TEXT = (
-    "Analysts warned of a bare market as exporst and financal "
-    "demand slowed across Asian economies."
+    "The company reported a not profit and higher earnings per shape "
+    "as exporst and financal demand surged."
 )
 
 if "editor_text" not in st.session_state:

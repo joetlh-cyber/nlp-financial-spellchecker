@@ -51,7 +51,7 @@ class SpellCheckerGUI:
         main_frame = tk.Frame(self.root, bg="#F4F6F9", padx=15, pady=15)
         main_frame.pack(fill=tk.BOTH, expand=True)
 
-        # Panel: Text Editor
+        # Left panel: text editor
         left_frame = tk.Frame(main_frame, bg="#F4F6F9")
         left_frame.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 12))
 
@@ -134,7 +134,6 @@ class SpellCheckerGUI:
         self.text_editor.pack(fill=tk.BOTH, expand=True, pady=(4, 8))
         self.text_editor.bind("<KeyRelease>", self._enforce_char_limit)
 
-        # Configure highlight tags for Non-word and Real-word errors
         self.text_editor.tag_configure(
             "non_word", background="#FEE2E2", foreground="#B91C1C", underline=True
         )
@@ -149,14 +148,14 @@ class SpellCheckerGUI:
         legend_frame.pack(fill=tk.X)
         tk.Label(
             legend_frame,
-            text="■ Non-word Error (Typo)",
+            text="Non-word Error (Typo)",
             fg="#B91C1C",
             bg="#F4F6F9",
             font=("Helvetica", 9, "bold"),
         ).pack(side=tk.LEFT, padx=(0, 15))
         tk.Label(
             legend_frame,
-            text="■ Real-word Error (Context Mismatch)",
+            text="Real-word Error (Context Mismatch)",
             fg="#B45309",
             bg="#F4F6F9",
             font=("Helvetica", 9, "bold"),
@@ -174,7 +173,7 @@ class SpellCheckerGUI:
         )
         self.status_label.pack(fill=tk.X, pady=(8, 0))
 
-        # --- RIGHT PANEL: Sorted Dictionary & Search ---
+        # RIGHT panel: sorted dictionary & search
         right_frame = tk.Frame(main_frame, width=260, bg="#F4F6F9")
         right_frame.pack(side=tk.RIGHT, fill=tk.Y)
         right_frame.pack_propagate(False)

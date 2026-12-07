@@ -1,1 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Domain Spelling Correction System | CT806-3-M-NLP</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1e293b; max-width: 960px; margin: 0 auto; padding: 2rem; background: #f8fafc; }
+        header { background: #0f172a; color: white; padding: 2.5rem; border-radius: 12px; margin-bottom: 2rem; }
+        h1 { margin: 0 0 0.5rem 0; font-size: 1.8rem; }
+        .badge { display: inline-block; background: #2563eb; color: white; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; margin-right: 0.5rem; }
+        section { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+        h2 { color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-top: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .card { background: #f1f5f9; padding: 1.2rem; border-radius: 8px; border-left: 4px solid #2563eb; }
+        code { background: #e2e8f0; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9rem; }
+        pre { background: #1e293b; color: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+        img { max-width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <span class="badge">CT806-3-M-NLP</span>
+            <span class="badge">Task 1: Spelling Correction</span>
+        </div>
+        <h1>Financial Domain Probabilistic Spelling Correction System</h1>
+        <p>Built on Reuters-21578 Financial Corpus (200,000 Words) using Bigram Language Modeling & Damerau-Levenshtein Distance.</p>
+    </header>
 
+    <section>
+        <h2>1. Core NLP Architecture & Optimizations</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Non-Word & Real-Word Detection</h3>
+                <p>Detects both out-of-vocabulary typos and contextually mismatched real words (e.g., <em>"huge prophet"</em> &rarr; <em>"huge profit"</em>) via Laplace-smoothed Bigram probabilities.</p>
+            </div>
+            <div class="card">
+                <h3>Damerau-Levenshtein Distance</h3>
+                <p>Supports insertions, deletions, substitutions, and adjacent character transpositions (e.g., <em>"exporst"</em> &rarr; <em>"exports"</em>) with length-indexed pruning.</p>
+            </div>
+            <div class="card">
+                <h3>Interactive Tkinter GUI</h3>
+                <p>Features a 500-character editor, color-coded error highlighting, clickable candidate menus with exact edit distances, and a searchable sorted dictionary.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. System Demonstration</h2>
+        <p>Live interface capturing non-word (red) and real-word (amber) error detection alongside the sorted corpus browser:</p>
+        <!-- Replace with your actual screenshot filename in docs/assets/ -->
+        <img src="assets/gui_demo.png" alt="Tkinter Spell Checker GUI Screenshot">
+    </section>
+
+    <section>
+        <h2>3. Quick Start (Local Execution)</h2>
+        <pre><code>git clone https://github.com/YOUR_USERNAME/nlp-financial-spellchecker.git
+cd nlp-financial-spellchecker
+python3 gui_app.py</code></pre>
+    </section>
+</body>
+</html>
